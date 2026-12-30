@@ -577,8 +577,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(prefers-reduced-motion:reduce){.window-stack .zoom{transition:none}}
 
         #dash .reading em {background-image:linear-gradient(110deg,#0871ca,#129ca4 52%,#da8356)}
-        #dash .draft {background:#e5eff3;color:#405c68;margin-bottom:160px}
-        #dash .draft small {display:block}
         #moreDash .pin.departing {visibility:hidden}
         main {pointer-events:none}.chapter .extra {pointer-events:auto}
       
@@ -1421,8 +1419,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 
-/* The two case studies share a reading grid. Product UI inside exhibits keeps its native type. */
-:is(#skype,#cie,#memory) .extra {
+/* The case studies share a reading grid. Product UI inside exhibits keeps its native type. */
+:is(#skype,#dash,#cie,#memory) .extra {
   --case-width:1080px;
   --gutter:80px;
   --measure:720px;
@@ -1486,7 +1484,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 /* Both covers and reading surfaces use the same left edge, type scale and rhythm. */
-:is(#skype,#cie,#memory) :is(.skype-case,#cie-case,#memory-case) {
+:is(#skype,#dash,#cie,#memory) :is(.skype-case,#dash-case,#cie-case,#memory-case) {
   --radius:var(--surface-radius);
   --round:var(--surface-radius);
   --screen-shadow:var(--panel-shadow);
@@ -1667,7 +1665,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 /* Interactive chapter navigation, not the controls inside the product. */
-:is(#skype,#cie,#memory) :is(.skype-case,#cie-case,#memory-case) {
+:is(#skype,#dash,#cie,#memory) :is(.skype-case,#dash-case,#cie-case,#memory-case) {
   & :is(#issues,#study,.switcher) {margin-top:var(--tabs-before)}
   & #windows-tabs {margin-top:var(--tabs-before)}
   & #windows-tabs .case-tabs {margin:0 auto var(--tabs-after);justify-content:center}
@@ -1727,7 +1725,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 
 /* Comparisons align the exhibit edges. Only a detail or note floats over an image. */
-:is(#skype,#cie,#memory) :is(.skype-case,#cie-case,#memory-case) {
+:is(#skype,#dash,#cie,#memory) :is(.skype-case,#dash-case,#cie-case,#memory-case) {
   & :is(.zoom,.ci-output,.ci-workspace,.ci-shell,.mock,.sequence [data-blank]) {border-radius:var(--surface-radius)}
   & :is(.ci-output,.ci-workspace,.ci-shell,.mock,.split-art .zoom,.shipped-view .zoom) {box-shadow:var(--panel-shadow)}
   & .ci-output {box-shadow:var(--glass-shadow)}
@@ -1774,9 +1772,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   & #windows .platforms {margin:0 0 40px}
   & #windows-tabs [role=tabpanel] {min-height:420px}
 }
-:is(#more0,#more1,#more2) .pin {top:var(--inset);padding-right:32px}
+:is(#more0,#moreDash,#more1,#more2) .pin {top:var(--inset);padding-right:32px}
 #more0 .pin:before {content:none}
-:is(#skype,#cie,#memory) :is(#more0,#more1,#more2) .pin .leave {
+:is(#skype,#dash,#cie,#memory) :is(#more0,#moreDash,#more1,#more2) .pin .leave {
   gap:8px;
   padding:10px 16px;
   min-height:44px;
@@ -1795,29 +1793,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(min-width:921px) {
   #cie-report .ci-output {transform:rotate(2deg)}
   #cie #cie-case .ci-stage .ci-chat {margin-right:-16px}
-  :is(#skype,#cie,#memory) :is(.skype-case,#cie-case,#memory-case) :is(.frost,.ci-chat) {--inner-radius:var(--art-radius)}
+  :is(#skype,#dash,#cie,#memory) :is(.skype-case,#dash-case,#cie-case,#memory-case) :is(.frost,.ci-chat) {--inner-radius:var(--art-radius)}
   #skype .verdict aside.frost {margin-left:max(-4%,calc(24px - var(--pair-gap)))}
 }
 @media(max-width:1110px) {
-  :is(#skype,#cie,#memory) .extra {--gutter:64px;--story-gap:88px;--pair-gap:56px;--section-space:224px;--chapter-space:296px;--media-space:80px;--prose:16px}
+  :is(#skype,#dash,#cie,#memory) .extra {--gutter:64px;--story-gap:88px;--pair-gap:56px;--section-space:224px;--chapter-space:296px;--media-space:80px;--prose:16px}
   #skype .skype-case :is(.frequency,#multitasking) .ink-accent {white-space:normal}
   #skype .skype-case .compare-row {grid-template-columns:25% minmax(0,1fr);gap:16px}
   #skype .skype-case .compare-row>div {min-width:0;column-gap:12px}
   #skype .skype-case .compare-row .app-icons {max-width:100%;object-fit:contain}
 }
 @media(min-width:701px) and (max-width:1110px) {
-  body:has(:is(#more0,#more1,#more2):not([hidden])) #journey-rail {left:6px}
-  body:has(:is(#more0,#more1,#more2):not([hidden])) #journey-rail button {width:44px}
+  body:has(:is(#more0,#moreDash,#more1,#more2):not([hidden])) #journey-rail {left:6px}
+  body:has(:is(#more0,#moreDash,#more1,#more2):not([hidden])) #journey-rail button {width:44px}
 }
 @media(hover:none) {
-  body:has(:is(#more0,#more1,#more2):not([hidden])) #journey-rail button:not(:focus-visible) span {visibility:hidden;opacity:0}
+  body:has(:is(#more0,#moreDash,#more1,#more2):not([hidden])) #journey-rail button:not(:focus-visible) span {visibility:hidden;opacity:0}
 }
 @media(max-width:920px) {
-  :is(#skype,#cie,#memory) .extra {
+  :is(#skype,#dash,#cie,#memory) .extra {
     --gutter:56px;--pair-gap:32px;--cover:40px;--section-size:26px;--sub-size:19px;
     --section-space:192px;--chapter-space:256px;--statement:28px;--media-space:64px;--inset:20px;--story-gap:64px;
   }
-  :is(#skype,#cie,#memory) :is(.skype-case,#cie-case,#memory-case) {
+  :is(#skype,#dash,#cie,#memory) :is(.skype-case,#dash-case,#cie-case,#memory-case) {
     & :is(.ci-role,.prong,.pop-out,#multitasking,.verdict,.compare-row) {grid-template-columns:minmax(0,1fr);gap:var(--group-space)}
     & :is(#roles,#cie-handoff) .ci-role>div:first-child, & .verdict>div:first-child {padding:0}
     & :is(.ci-role,#windows-tabs [role=tabpanel]) {min-height:0}
@@ -1839,12 +1837,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 }
 @media(max-width:760px) {
-  :is(#skype,#cie,#memory) .extra {
+  :is(#skype,#dash,#cie,#memory) .extra {
     --gutter:32px;--cover:34px;--statement:26px;--section-size:24px;--sub-size:19px;
     --quote:18px;--lead:17px;--pair-gap:32px;--title-gap:12px;--sub-gap:8px;
     --section-space:104px;--chapter-space:144px;--media-space:32px;--group-space:24px;--inset:16px;
   }
-  :is(#skype,#cie,#memory) :is(.skype-case,#cie-case,#memory-case) {
+  :is(#skype,#dash,#cie,#memory) :is(.skype-case,#dash-case,#cie-case,#memory-case) {
     & > .project-cover:first-child {padding:104px 0 var(--section-space)}
     & .project-cover .byline span {font-size:12px;padding:4px 10px}
     & :is(.barriers,.ci-barriers,.principles dl,.patterns,.takeaway ul,.frequency,.searches,#start-call .options,.moment .options) {
@@ -1884,12 +1882,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     & .ci-suggest {margin-left:0}
     & .ci-chat {width:96%}
   }
-  :is(#more0,#more1,#more2) .pin {top:12px;padding-right:12px}
-  :is(#skype,#cie,#memory) :is(#more0,#more1,#more2) .pin .leave {width:44px;height:44px;padding:0;justify-content:center}
-  :is(#more0,#more1,#more2) .leave span {position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+  :is(#more0,#moreDash,#more1,#more2) .pin {top:12px;padding-right:12px}
+  :is(#skype,#dash,#cie,#memory) :is(#more0,#moreDash,#more1,#more2) .pin .leave {width:44px;height:44px;padding:0;justify-content:center}
+  :is(#more0,#moreDash,#more1,#more2) .leave span {position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
 }
 @media(max-width:700px) {
-  :is(#skype,#cie,#memory) .extra {--gutter:28px}
+  :is(#skype,#dash,#cie,#memory) .extra {--gutter:28px}
   #skype .skype-case :is(#issues,#study,#windows-tabs) .case-tabs {
     display:grid;
     width:100%;
@@ -1913,7 +1911,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #skype .skype-case #issues .case-tabs button {justify-content:flex-start}
 }
 @media(max-width:420px) {
-  :is(#skype,#cie,#memory) .extra {--gutter:24px;--cover:32px}
+  :is(#skype,#dash,#cie,#memory) .extra {--gutter:24px;--cover:32px}
   #skype .skype-case :is(#issues,#study,#windows-tabs) .case-tabs button {font-size:12px}
   #skype .skype-case #study .layout-name {font-size:13px}
   #cie #cie-case .case-tabs button {padding-inline:9px}
@@ -1925,14 +1923,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #cie #cie-case .case-tabs button {padding-inline:6px}
 }
 @media(forced-colors:active) {
-  :is(#skype,#cie,#memory) :is(.skype-case,#cie-case,#memory-case) :is(#windows,#local-agent) :is(.barriers,.ci-barriers) h3 {color:CanvasText;background:none}
+  :is(#skype,#dash,#cie,#memory) :is(.skype-case,#dash-case,#cie-case,#memory-case) :is(#windows,#local-agent) :is(.barriers,.ci-barriers) h3 {color:CanvasText;background:none}
   #skype .skype-case .ratings label:has(:checked) {border-color:Highlight}
   #skype .skype-case .ratings input:checked~.rating strong {color:CanvasText}
-  :is(#skype,#cie,#memory) :is(.skype-case,#cie-case,#memory-case) :is(#multitasking .ink-accent,.overview em,.ink-accent,.case-key) {background:none;color:CanvasText}
-  :is(#skype,#cie,#memory) .case-tabs button[aria-selected=true] {outline:2px solid Highlight}
+  :is(#skype,#dash,#cie,#memory) :is(.skype-case,#dash-case,#cie-case,#memory-case) :is(#multitasking .ink-accent,.overview em,.ink-accent,.case-key) {background:none;color:CanvasText}
+  :is(#skype,#dash,#cie,#memory) .case-tabs button[aria-selected=true] {outline:2px solid Highlight}
 }
 @media(prefers-reduced-motion:reduce) {
-  :is(#skype,#cie,#memory) .extra :is(.case-tabs button,.zoom svg,.leave) {transition:none}
+  :is(#skype,#dash,#cie,#memory) .extra :is(.case-tabs button,.zoom svg,.leave) {transition:none}
 }
 </style>
 <style id="journey-return">
@@ -1940,8 +1938,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    preserve the cover position; visibility follows the handoff below. */
 .chapter .extra:not([hidden]) {display:flow-root}
 .chapter .pin.before-cover {visibility:hidden}
-/* The wide draft must not inflate the mobile viewport used by the departure check. */
-#moreDash .draft.inner {max-width:100%}
 :is(#more0,#moreDash,#more1,#more2) .pin {
   margin-block:-50svh 50svh;
   top:max(24px,env(safe-area-inset-top));
@@ -2543,17 +2539,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #cie #cie-case #roles .voice-notes blockquote{font-size:20px}
   #cie #cie-case #roles .voice-notes p{font-size:14px;line-height:1.45}
 }
-</style><style>
-#dash .story .enter:disabled{opacity:.42;cursor:default;background:transparent;color:inherit}
-#map .mark:disabled{cursor:default}
-#map .mark:disabled .brand-line{transform:none}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="dash.css">
+</head><body>
 <div id="stage"><div id="universe"><div id="map"><canvas id="path"></canvas><button class="mark" aria-label="Skype, 2024, User Research, UX/UI Design">
       <span class="brand-line"><img alt="" src="media/05fd4fee074771604b9d.png"></span>
       <time datetime="2024">2024</time>
       <span class="skills"><span>User Research</span><span>UX/UI Design</span></span>
       
-    </button><button class="mark" disabled aria-label="Copilot Dash, 2024, Info Arch, Design System">
+    </button><button class="mark" aria-label="Copilot Dash, 2024, Info Arch, Design System">
       <span class="brand-line"><img alt="" src="media/b7f8322fb10f90c507e0.png"></span>
       <time datetime="2024">2024</time>
       <span class="skills"><span>Info Arch</span><span>Design System</span></span>
@@ -2789,14 +2783,241 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg><span><strong>Look beyond the feature request.</strong>People asked for Split View. What they needed was a way to reply without losing their place in a call.</span></li>
     <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m16 8 6-6"></path><path d="M22 8V2h-6"></path><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg><span><strong>Meet people where the task begins.</strong>A call can start with a name or a number. Opening Skype shouldn’t have to come first.</span></li></ul></section>
 </article>
-</div></section><section class="chapter" id="dash" aria-label="Designing Systems: Copilot Dash"><div class="arrival"><div class="story"><strong class="" hidden="">Copilot Dash</strong><span class="stage-name">Designing Systems</span><h2>Copilot Dash</h2><p class="">I designed an analytics dashboard to help the Copilot team identify recurring issues, uncover the root causes behind DSAT, and turn user feedback into actionable product decisions.</p><button class="enter" disabled aria-expanded="false" aria-controls="moreDash"><span>Explore more</span></button></div></div><div class="extra" hidden="" id="moreDash"><div class="pin"><button class="leave" title="Return to journey"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span>Back to journey</span></button></div><article class="reading"><div class="page opening project-cover">
-    <div class="overview">
-      
-      <h2>Copilot <em>Dash.</em></h2>
-      <p>Collecting DSAT was only the beginning. When stakeholders asked what we could do about it, we needed a better way to understand what went wrong, why it happened, and which problems were worth solving first.</p>
-    <div class="byline"><span class="">Product Design</span><span class="">Information Architecture</span></div></div>
-    
-  </div><div class="placeholder draft inner"><small class="">Placeholder</small><p class="">The dashboard overview, the relationship between Insights and Team View, and a design system example.</p></div></article></div></section><section id="cie" class="chapter" aria-label="Building Intelligence: Copilot Insight Engine"><div class="arrival"><div class="story"><strong hidden="">Copilot Insight Engine</strong><span class="stage-name">Building Intelligence</span><h2>Copilot Insight Engine</h2><p>I turned our analysts’ approach into a self-service analytics tool, then designed how people could work with an AI agent inside it.</p><button class="enter" aria-expanded="false" aria-controls="more1"><span>Explore more</span></button></div></div><div id="more1" class="extra" hidden=""><div class="pin"><button class="leave" title="Return to journey"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span>Back to journey</span></button></div><article class="reading cie-case" id="cie-case" aria-label="Copilot Insight Engine">
+</div></section>
+<section class="chapter" id="dash" aria-label="Designing Systems: Copilot Dash">
+  <div class="arrival"><div class="story">
+    <strong hidden>Copilot Dash</strong><span class="stage-name">Designing Systems</span>
+    <h2>Copilot Dash</h2>
+    <p>I designed two ways to analyze Copilot feedback and gave each team one place to review feedback across products.</p>
+    <button class="enter" aria-expanded="false" aria-controls="moreDash"><span>Explore more</span></button>
+  </div></div>
+  <div class="extra" hidden id="moreDash">
+    <div class="pin"><button class="leave" title="Return to journey"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span>Back to journey</span></button></div>
+    <article class="reading" id="dash-case" aria-label="Copilot Dash">
+      <div class="page opening project-cover">
+        <div class="overview">
+          <h2>Copilot <em>Dash</em></h2>
+          <p>Microsoft uses Copilot Dash to review user feedback and track fixes. I designed the issue and scenario views, redesigned navigation for teams working across products, and led the rollout of a new design system.</p>
+          <div class="byline"><span>2024</span><span>Product Design</span><span>Information Architecture</span><span>Design System</span></div>
+        </div>
+        <button class="zoom"><img src="media/dash/cover.png" width="1696" height="960" alt="The redesigned Copilot Dash overview for BizChat Work"></button>
+      </div>
+
+      <section id="dash-feedback" class="dc-chapter">
+        <div class="dc-label">Feedback Analysis</div>
+        <section class="dc-pair">
+          <div>
+            <h2>Copilot users flag unhelpful answers</h2>
+            <p>When an answer is inaccurate or unhelpful, users can give it a thumbs down and explain what went wrong.</p>
+          </div>
+          <figure class="dc-mobile" aria-label="Giving feedback in Copilot Mobile">
+            <button class="zoom"><img loading="lazy" src="media/dash/mobile-1.png" width="572" height="1240" alt="A Copilot response with the thumbs-down option below it"></button>
+            <button class="zoom"><img loading="lazy" src="media/dash/mobile-2.png" width="572" height="1240" alt="The Send Feedback form in Copilot Mobile"></button>
+          </figure>
+        </section>
+        <section class="dc-pair dc-block">
+          <div>
+            <h2>Platform teams review that feedback in Copilot Dash</h2>
+            <p>Copilot Dash collects each DSAT along with the user's prompt, Copilot's response, and any comments. The Copilot platform teams use these details to investigate problems and track fixes.</p>
+          </div>
+          <button class="zoom"><img loading="lazy" src="media/dash/feedback.png" width="1384" height="880" alt="Feedback list with prompts, responses, comments, and product endpoints"></button>
+        </section>
+        <div class="dc-block dc-analysis">
+          <h2>Two ways to analyze user feedback</h2>
+          <p>Copilot Dash uses AI triage to analyze each DSAT and group feedback by what went wrong and what the user was trying to do. I designed two views to surface these patterns: Top Issues and Top Scenarios.</p>
+        </div>
+        <section class="dc-heading dc-view">
+          <div>
+            <h3><span>Top Issues</span>Which problems show up most often in user feedback?</h3>
+            <p>An issue describes the problem a user encountered. Copilot Dash identifies the issue behind each DSAT and ranks issues by DSAT count.</p>
+          </div>
+          <figure class="dc-voice"><figcaption><img src="media/dash/owner.png" alt="">Product owner</figcaption><blockquote>Which issues should we tackle first, and which teams are working on them?</blockquote></figure>
+          <figure class="dc-rank dc-art">
+            <div class="dc-list">
+              <button class="zoom"><img loading="lazy" src="media/dash/issues.png" width="1384" height="880" alt="Top Issues ranked by DSAT count, with customer reach, status, and VIP tags"></button>
+              <svg viewBox="0 0 1384 880" aria-hidden="true">
+                <g class="dc-reach"><path d="M690 228H1110V144H1580"/><circle cx="690" cy="228" r="8"/></g>
+                <g class="dc-progress"><path d="M998 404H1130V440H1580"/><circle cx="998" cy="404" r="8"/></g>
+                <g class="dc-customers"><path d="M1250 663V731H1580"/><circle cx="1250" cy="663" r="8"/></g>
+              </svg>
+            </div>
+            <figcaption>
+              <div class="dc-reach"><h4>Volume and reach</h4><p>Each row shows the number of DSATs and how many organizations submitted them.</p></div>
+              <div class="dc-progress"><h4>Investigation progress</h4><p>Each bar shows how many DSATs are at each stage, from triage to resolution.</p></div>
+              <div class="dc-customers"><h4>VIP feedback</h4><p>Tags flag feedback from key enterprise customers and Microsoft leaders.</p></div>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="dc-block">
+          <h3>Tracking progress across teams</h3>
+          <p>Opening an issue shows the status of its DSATs, the teams investigating them, and the tasks users were trying to complete.</p>
+          <div class="dc-lift dc-art">
+            <button class="zoom"><img loading="lazy" src="media/dash/issue-details.png" width="1384" height="880" alt="Calendar availability issue with DSAT breakdowns and underlying feedback"></button>
+            <div class="dc-widgets">
+              <img loading="lazy" src="media/dash/progress.png" width="435" height="338" alt="DSAT progress by status">
+              <img loading="lazy" src="media/dash/assigned.png" width="435" height="338" alt="DSATs by assigned team">
+              <img loading="lazy" src="media/dash/scenario-chart.png" width="435" height="338" alt="DSATs by scenario">
+            </div>
+          </div>
+        </section>
+        <section class="dc-block dc-pair dc-scenarios dc-view">
+          <div>
+            <h3><span>Top Scenarios</span>Which Copilot capabilities generate the most DSATs?</h3>
+            <p>Top Scenarios groups DSATs by task so product owners can see which problems recur when people use a particular capability.</p>
+            <figure class="dc-voice"><figcaption><img src="media/dash/owner.png" alt="">Product owner</figcaption><blockquote>What were users trying to do when they ran into a problem?</blockquote></figure>
+          </div>
+          <div class="dc-stack">
+            <button class="zoom"><img loading="lazy" src="media/dash/scenarios.png" width="1696" height="960" alt="Scenarios ranked by DSAT count"></button>
+            <button class="zoom"><img loading="lazy" src="media/dash/scenario-details.png" width="1696" height="960" alt="Meeting summaries broken down by progress, assigned team, and issue"></button>
+          </div>
+        </section>
+      </section>
+
+      <section id="dash-team" class="dc-chapter">
+        <div class="dc-label">Team View</div>
+        <h2>A shared workspace for teams to investigate feedback and track fixes.</h2>
+        <div class="dc-heading dc-art">
+          <p>Each DSAT goes to the Copilot team responsible for the feature involved. Members of that team use Team View to investigate the problem, identify the root cause, and coordinate a fix.</p>
+          <figure class="dc-voice"><figcaption><img src="media/dash/member.png" alt="">Team member</figcaption><blockquote>Which DSATs are assigned to us, and who's following up?</blockquote></figure>
+        </div>
+        <button class="zoom dc-art"><img loading="lazy" src="media/dash/root-causes-team.png" width="1696" height="960" alt="Root Causes selected in the Team sidebar, with owners, due dates, and overdue flags"></button>
+        <section class="dc-block">
+          <h3>Investigating and fixing root causes</h3>
+          <p>Each root cause has a detail page where the team can review the related DSATs and track the fix.</p>
+          <figure class="dc-investigation dc-art">
+            <div class="dc-list">
+              <button class="zoom"><img loading="lazy" src="media/dash/investigation.png" width="1384" height="877" alt="Root cause details for local file access, with the owner and due date beneath the title"></button>
+              <svg viewBox="0 0 1384 877" aria-hidden="true">
+                <g class="dc-reach"><path d="M269 85V102H1440"/><circle cx="269" cy="85" r="8"/></g>
+              </svg>
+            </div>
+            <figcaption><h4>Ownership and due dates</h4><p>The owner and due date sit just below the title, so everyone can see who's responsible and when the fix is due.</p></figcaption>
+          </figure>
+          <div class="dc-three dc-panels dc-art">
+            <figure>
+              <figcaption><h4>Details</h4><p>Set the priority, assign a team, and update the status of the fix.</p></figcaption>
+              <button class="zoom"><img loading="lazy" src="media/dash/details.png" width="400" height="953" alt="Root cause details, including state, priority, and responsible team"></button>
+            </figure>
+            <figure>
+              <figcaption><h4>Discussion</h4><p>Share findings and bring teammates into the investigation.</p></figcaption>
+              <button class="zoom"><img loading="lazy" src="media/dash/discussion.png" width="400" height="953" alt="Discussion between team members investigating the root cause"></button>
+            </figure>
+            <figure>
+              <figcaption><h4>History</h4><p>See what changed, who made the change, and when.</p></figcaption>
+              <button class="zoom"><img loading="lazy" src="media/dash/history.png" width="400" height="953" alt="Timeline of changes to the root cause"></button>
+            </figure>
+          </div>
+        </section>
+      </section>
+
+      <section id="dash-ia" class="dc-chapter">
+        <div class="dc-label">Information Architecture</div>
+        <h2>I redesigned the navigation so teams could review all their feedback without switching products.</h2>
+        <p>Copilot Dash originally grouped teams by product because each team supported just one. After a company reorg, six platform teams took on capabilities <strong class="case-key">shared across products</strong>. I moved the team selector out of the product hierarchy and placed it alongside the product selector.</p>
+        <div class="dc-comparison dc-art">
+            <figure class="dc-tree">
+              <figcaption>Before</figcaption>
+              <div class="dc-root">Copilot Dash</div>
+              <div class="dc-choice dc-product-choice">Select Product</div>
+              <div class="dc-branches">
+                <div class="dc-features">Feedback<br>Top Issues<br>Top Scenarios</div>
+                <div><div class="dc-choice dc-team-choice">Select Team</div><div class="dc-features">Feedback<br>Top Issues<br>Top Scenarios<br>Root Causes</div></div>
+              </div>
+            </figure>
+            <figure class="dc-tree">
+              <figcaption>After</figcaption>
+              <div class="dc-root">Copilot Dash</div>
+              <div class="dc-branches">
+                <div><div class="dc-choice dc-product-choice">Select Product</div><div class="dc-features">Feedback<br>Top Issues<br>Top Scenarios</div></div>
+                <div><div class="dc-choice dc-team-choice">Select Team</div><div class="dc-features">Feedback<br>Top Issues<br>Top Scenarios<br>Root Causes</div></div>
+              </div>
+            </figure>
+        </div>
+        <section class="dc-block">
+          <h3>An Overview page for each product and team</h3>
+          <p>The Overview page gives users a snapshot of weekly metrics, top issues, scenarios, and recent VIP feedback, with links to explore each area in more detail.</p>
+          <div class="case-tabs" role="tablist" aria-label="Copilot Dash overview">
+            <button id="dc-product-tab" role="tab" aria-controls="dc-product" aria-selected="true">Product View</button>
+            <button id="dc-team-tab" role="tab" aria-controls="dc-team" aria-selected="false" tabindex="-1">Team View</button>
+          </div>
+          <div role="tabpanel" id="dc-product" aria-labelledby="dc-product-tab">
+            <button class="zoom"><img loading="lazy" src="media/dash/product.png" width="1696" height="960" alt="BizChat product overview with feedback, issues, and scenarios"></button>
+          </div>
+          <div role="tabpanel" hidden id="dc-team" aria-labelledby="dc-team-tab">
+            <button class="zoom"><img loading="lazy" src="media/dash/team.png" width="1696" height="960" alt="Extensibility team overview with root causes and deadlines"></button>
+          </div>
+        </section>
+      </section>
+
+      <section id="dash-system" class="dc-chapter">
+        <div class="dc-label">Design System</div>
+        <h2>I led the design and rollout of a new design system built on Fluent 2 Web.</h2>
+        <p>We introduced the new visual style as part of the information architecture redesign. The updated component library shipped with Copilot Dash.</p>
+        <div class="dc-stage dc-art">
+        <div class="dc-system-copy">
+          <section>
+            <h3>Web App Layout</h3>
+            <p>The original layout centered the page below a top navigation bar. I moved navigation to a left sidebar and let tables and charts fill the remaining width.</p>
+            <div class="dc-layout-pair">
+              <figure><div></div><figcaption>Before &middot; Centered page</figcaption></figure>
+              <figure><div></div><figcaption>After &middot; Full workspace</figcaption></figure>
+            </div>
+          </section>
+          <section>
+            <h3>Components</h3>
+            <p>We adapted Fluent controls for Copilot Dash and combined them into reusable components. The Top Issues and Top Scenarios cards share the same control for switching between DSAT and VIP rankings.</p>
+          </section>
+          <section>
+            <h3>Style Guidelines &amp; Tokens</h3>
+            <p>We defined reusable tokens for type, color, spacing, corner radius, and shadow. The same accent marks the active navigation item and links, while a subtle shadow separates the selected tab from its background.</p>
+          </section>
+        </div>
+        <figure class="dc-sticky" aria-label="The product overview breaks down into layout regions, components, and visual styles">
+          <div class="dc-assembly" aria-hidden="true">
+            <img src="media/dash/product.png" loading="lazy" width="1696" height="960" alt="">
+            <div class="dc-skeleton">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="dc-parts">
+              <div class="dc-piece dc-navigation">
+                <div class="dc-spec"><div class="dc-nav-group">
+                  <div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M12 1l3 3-3 3-3-3z" fill="currentColor"/></svg><b>Product</b>BizChat Work<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none"/></svg></div>
+                  <span>Overview</span><span>Feedback</span><span>Top Issues</span><span>Top Scenarios</span>
+                </div>Navigation</div>
+                <div class="dc-token"><strong>Color</strong><div class="dc-swatches"><span>Accent</span><span>Selected</span><span>Text</span><span>Positive</span></div></div>
+              </div>
+              <div class="dc-piece dc-total">
+                <div class="dc-spec"><div class="dc-metric">Total Feedback (Weekly)<div>8.2K <b>&#8600; 13.2% WoW</b></div></div>Metric card</div>
+                <div class="dc-token"><strong>Typography &middot; Segoe UI</strong><div class="dc-type"><b>8.2K</b><span>Title 3 &middot; 24/32</span><b>Top Issues</b><span>Body 1 &middot; 14/20</span><b>13.2% WoW</b><span>Caption 1 &middot; 12/16</span></div></div>
+              </div>
+              <div class="dc-piece dc-ranking">
+                <div class="dc-spec"><div class="dc-card">
+                  <div><strong>Top Issues</strong><span class="dc-switch"><b>DSAT</b>VIP</span></div>
+                  <div>Calendar availability<span>219</span></div><div>Language mismatch<span>195</span></div><span>More issues</span>
+                </div>Summary card</div>
+                <div class="dc-token"><strong>Corner radius</strong><div class="dc-radii"><span>Control &middot; 4 px</span><span>Card &middot; 8 px</span></div></div>
+              </div>
+              <div class="dc-piece dc-toggle">
+                <div class="dc-spec"><div class="dc-control"><div class="dc-switch"><b>DSAT</b>VIP</div></div>Segmented control</div>
+                <div class="dc-token"><strong>Elevation</strong><div class="dc-depth"><span>Flat</span><span>Selected tab</span><span>Card</span></div></div>
+              </div>
+              <div class="dc-piece dc-feedback-row">
+                <div class="dc-spec"><div class="dc-table">
+                  <div class="dc-row"><i></i>10/27 16:45<span>Prep me for the planning call</span><span>Bessie Cooper</span><span>Untriaged</span></div>
+                  <div class="dc-row"><i></i>10/27 15:32<span>Find 45 minutes for the design review next week when both Priya and Sam are free. Please avoid Friday afternoon.</span><span>Esther Howard</span><span>Untriaged</span></div>
+                  <div class="dc-row"><i></i>10/27 14:18<span>Recap the call in Chinese</span><span>Marvin McKinney</span><b>Root Caused</b></div>
+                </div>Table row</div>
+                <div class="dc-token"><strong>Spacing</strong><div class="dc-space"><span>8 px</span><span>12 px</span><span>16 px</span><span>24 px</span></div></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+        </div>
+      </section>
+    </article>
+  </div>
+</section>
+<section id="cie" class="chapter" aria-label="Building Intelligence: Copilot Insight Engine"><div class="arrival"><div class="story"><strong hidden="">Copilot Insight Engine</strong><span class="stage-name">Building Intelligence</span><h2>Copilot Insight Engine</h2><p>I turned our analysts’ approach into a self-service analytics tool, then designed how people could work with an AI agent inside it.</p><button class="enter" aria-expanded="false" aria-controls="more1"><span>Explore more</span></button></div></div><div id="more1" class="extra" hidden=""><div class="pin"><button class="leave" title="Return to journey"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg><span>Back to journey</span></button></div><article class="reading cie-case" id="cie-case" aria-label="Copilot Insight Engine">
   <div class="page opening project-cover">
     <div class="overview">
       <h2>Making <span class="ink-accent">Data</span> Work for <span class="ink-accent">Business Decisions</span></h2>
@@ -4090,6 +4311,10 @@ on(document,'keydown',e=>{if(e.key==='Escape'&&!viewer.open){let ch=chapters.fin
   add('Skype · Multitasking','#multitasking','#more0');
   add('Skype · Windows','#windows','#more0');
   add('Copilot Dash','#dash .arrival');
+  add('Dash · Feedback analysis','#dash-feedback','#moreDash');
+  add('Dash · Team View','#dash-team','#moreDash');
+  add('Dash · Information architecture','#dash-ia','#moreDash');
+  add('Dash · Design system','#dash-system','#moreDash');
   add('Copilot Insight Engine','#cie .arrival');
   add('CIE · UI','#analyst-workflow > .ci-kicker','#more1');
   add('CIE · Agent','#local-agent > .ci-kicker','#more1');
@@ -4967,7 +5192,7 @@ const CIECharts = (() => {
   }).observe(detail,{attributes:true,attributeFilter:['hidden']});
 })();
 
-</script><script>(()=>{
+</script><script src="dash.js"></script><script>(()=>{
  const detail=document.querySelector('#more0');
  const lightbox=document.querySelector('#viewer');
  detail.addEventListener('click',event=>{
